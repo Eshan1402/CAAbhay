@@ -5,6 +5,8 @@ import { validateEnquiry } from './validate.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const app = express()
+// Behind Nginx on the same machine: take the visitor IP from X-Forwarded-For, but only when the request comes from localhost.
+app.set('trust proxy', 'loopback')
 app.use(express.json({ limit: '20kb' }))
 
 // shortcut: in-memory per-IP limit, resets on restart; use a shared store if you run several instances.
