@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { FIRM } from '../site'
 import { UPDATED } from '../legal'
+import Button from './Button'
 
 export default function Legal({ title, intro, parts }) {
   useEffect(() => { document.title = `${title} | ${FIRM.name}` }, [title])
@@ -12,7 +13,7 @@ export default function Legal({ title, intro, parts }) {
         {parts.map(([head, text]) => (
           <section key={head}><h2 className="h3">{head}</h2><div>{text.map(t => <p key={t}>{t}</p>)}</div></section>
         ))}
-        <p className="legal__date">Last updated {UPDATED}</p>
+        <p className="legal__date">{parts.length ? `Last updated ${UPDATED}` : <Button href="/" className="btn--ink">Go to the home page</Button>}</p>
       </article>
     </main>
   )

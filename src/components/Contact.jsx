@@ -49,7 +49,7 @@ export default function Contact() {
             <p>Your enquiry is in. We will be in touch within one working day.</p>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="form">
+          <form method="post" action="/api/contact" onSubmit={submit} noValidate className="form">
             <div className="form__row">
               <label className="field">Full name<input name="name" autoComplete="name" required {...aria('name')} /><Err k="name" /></label>
               <label className="field">Email<input name="email" type="email" autoComplete="email" required {...aria('email')} /><Err k="email" /></label>

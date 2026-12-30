@@ -6,9 +6,11 @@ export const FIRM = {
   city: 'India',
 }
 
-// The page in the address bar: '' for the home page, else privacy, terms or cookies.
-const path = typeof location === 'undefined' ? '' : location.pathname.replace(/\//g, '')
-export const PAGE = ['privacy', 'terms', 'cookies'].includes(path) ? path : ''
+export const ORIGIN = 'https://caabhayagarwal.com'
+
+// The page in the address bar: '' for the home page, else privacy, terms, cookies or notfound.
+const path = typeof location === 'undefined' ? '' : location.pathname.replace(/\/|\.html$/g, '')
+export const PAGE = ['privacy', 'terms', 'cookies'].includes(path) ? path : ['', 'index'].includes(path) ? '' : 'notfound'
 export const LINKS = [['Why us', 'why'], ['Services', 'services'], ['Approach', 'approach'], ['Global', 'global']].map(([label, id]) => [label, id, `${PAGE && '/'}#${id}`])
 export const LEGAL_LINKS = [['Privacy', 'privacy', '/privacy'], ['Terms', 'terms', '/terms'], ['Cookies', 'cookies', '/cookies']]
 

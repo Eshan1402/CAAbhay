@@ -14,7 +14,7 @@ export default function Hero() {
         <div className="fig" data-fig="storm" />
         <div className="hero__one">
           <h1 className="h1"><span>Books that balance. </span><span>Advice that travels.</span></h1>
-          <p className="lead">Audit, tax, GST and CFO advisory from a practising Chartered Accountant, for founders, families and NRIs worldwide.</p>
+          <p className="lead">Chartered Accountant in India for audit, tax, GST and CFO advisory, working with founders, families and NRIs worldwide.</p>
           <div className="hero__cta">
             <Button href="#contact">Book a consultation</Button>
             <a href="#services" className="link">See services</a>

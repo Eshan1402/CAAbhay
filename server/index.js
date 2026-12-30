@@ -1,6 +1,7 @@
 import express from 'express'
 import { appendFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { ORIGIN } from '../src/site.js'
 import { mailEnquiry } from './mail.js'
 import { validateEnquiry } from './validate.js'
 
@@ -34,8 +35,10 @@ app.post('/api/contact', async (req, res) => {
 })
 
 if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(root + 'dist'))
-  app.get('/{*splat}', (_req, res) => res.sendFile(root + 'dist/index.html'))
+  app.use((req, res, next) => req.hostname === `www.${new URL(ORIGIN).hostname}` ? res.redirect(301, ORIGIN + req.originalUrl) : next())
+  app.use(express.static(root + 'dist', { extensions: ['html'] }))
+  app.get(['/privacy', '/terms', '/cookies'], (req, res) => res.redirect(301, req.path.replace(/\/+$/, '')))   // only /privacy/ and the like get this far
+  app.use((_req, res) => res.status(404).sendFile(root + 'dist/404.html'))
 }
 
 const port = process.env.PORT || 5050

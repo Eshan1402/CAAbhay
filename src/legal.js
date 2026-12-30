@@ -5,6 +5,7 @@ export const UPDATED = '30 December 2026'
 const write = `Write to ${FIRM.email}`
 
 export const LEGAL = {
+  notfound: { title: 'Page not found', intro: 'There is nothing at this address. It may have been mistyped, or the page may have moved.', parts: [] },
   privacy: {
     title: 'Privacy',
     intro: 'What we collect when you use this website, why we need it, and what you can ask us to do with it.',
