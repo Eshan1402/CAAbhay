@@ -1,9 +1,12 @@
 import express from 'express'
 import { appendFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { mailEnquiry } from './mail.js'
 import { validateEnquiry } from './validate.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
+try { process.loadEnvFile(root + '.env') } catch (err) { if (err.code !== 'ENOENT') throw err }
+if (!process.env.RESEND_API_KEY) console.warn('RESEND_API_KEY is not set: enquiries are saved but not emailed.')
 const app = express()
 // Behind Nginx on the same machine: take the visitor IP from X-Forwarded-For, but only when the request comes from localhost.
 app.set('trust proxy', 'loopback')
@@ -19,10 +22,11 @@ app.post('/api/contact', async (req, res) => {
   const { data, errors } = validateEnquiry(req.body)
   if (errors) return res.status(400).json({ errors })
   try {
-    // shortcut: enquiries go to data/enquiries.jsonl; hook up email/CRM before going live.
     await mkdir(root + 'data', { recursive: true })
     await appendFile(root + 'data/enquiries.jsonl', JSON.stringify({ ...data, at: new Date().toISOString() }) + '\n')
     res.json({ ok: true })
+    // The enquiry is already saved, so a failed email is only logged.
+    mailEnquiry(data).catch(err => console.error('Enquiry saved but not emailed:', err.message))
   } catch (err) {
     console.error(err)
     res.status(500).json({ error: 'Could not save your enquiry. Please email us instead.' })
